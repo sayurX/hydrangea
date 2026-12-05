@@ -53,16 +53,14 @@
     },
   ];
 
-  // Organic asymmetric florist arrangement of 7 lush 3D hydrangea domes
-  // Staggered stageOffset creates natural multi-tone watercolor transitions as blooms turn!
+  // Lush, generously sized 6-dome hydrangea bouquet with natural watercolor stagger
   const HEAD_LAYOUTS = [
-    { x: -6, y: -100, z: 4, r: 54, count: 62, stageOffset: 0.0 },
-    { x: -64, y: -62, z: -10, r: 50, count: 54, stageOffset: 0.35 },
-    { x: 60, y: -66, z: -10, r: 51, count: 54, stageOffset: 0.65 },
-    { x: -48, y: -8, z: 20, r: 48, count: 52, stageOffset: 0.2 },
-    { x: 48, y: -12, z: 18, r: 48, count: 52, stageOffset: 0.5 },
-    { x: 0, y: -44, z: 38, r: 58, count: 68, stageOffset: 0.12 },
-    { x: 2, y: 16, z: 30, r: 44, count: 48, stageOffset: 0.42 },
+    { x: 0, y: -92, z: -4, r: 53, count: 52, stageOffset: 0.0 },
+    { x: -64, y: -50, z: -10, r: 50, count: 50, stageOffset: 0.25 },
+    { x: 64, y: -50, z: -10, r: 50, count: 50, stageOffset: 0.55 },
+    { x: -45, y: 2, z: 16, r: 49, count: 48, stageOffset: 0.15 },
+    { x: 45, y: 2, z: 16, r: 49, count: 48, stageOffset: 0.42 },
+    { x: 0, y: -32, z: 36, r: 55, count: 56, stageOffset: 0.1 },
   ];
 
   const canvas = document.getElementById("bouquet-canvas");
@@ -163,7 +161,7 @@
       const nx = Math.cos(theta) * rad;
       const ny = Math.sin(theta) * rad;
 
-      const radiusScale = 0.89 + r2 * 0.18;
+      const radiusScale = 0.88 + r2 * 0.18;
       const px = head.x + nx * head.r * radiusScale;
       const py = head.y + ny * head.r * radiusScale;
       const pz = head.z + nz * head.r * radiusScale;
@@ -178,8 +176,8 @@
       const tangent = normalize3(cross3(upRef, normal));
       const bitangent = normalize3(cross3(normal, tangent));
 
-      // Slightly larger, plumper foreground florets for lush realism
-      const floretSize = (14.8 + r1 * 5.2) * (0.92 + Math.max(0, nz) * 0.12);
+      // Generous, fuller 3D hydrangea florets
+      const floretSize = (15.0 + r1 * 4.8) * (0.9 + Math.max(0, nz) * 0.12);
       const twist = r2 * Math.PI * 2;
       const tintMix = r3 * 0.92;
       const brightJitter = (r4 - 0.5) * 0.22;
@@ -214,32 +212,29 @@
     }
   });
 
-  // Delicate baby's breath clouds framing the blooms
+  // Delicate baby's breath tucked cleanly along the soft rim & collar
   const BABYS_BREATH = [
-    { x: -108, y: -92, z: -12, count: 9, spread: 24 },
-    { x: 108, y: -88, z: -14, count: 9, spread: 24 },
-    { x: -96, y: 12, z: 22, count: 8, spread: 22 },
-    { x: 96, y: 10, z: 22, count: 8, spread: 22 },
-    { x: -38, y: -148, z: -8, count: 7, spread: 20 },
-    { x: 36, y: -146, z: -10, count: 7, spread: 20 },
+    { x: -104, y: -34, z: -8, count: 7, spread: 18 },
+    { x: 104, y: -36, z: -8, count: 7, spread: 18 },
+    { x: -82, y: 20, z: 22, count: 7, spread: 16 },
+    { x: 82, y: 20, z: 22, count: 7, spread: 16 },
   ];
 
-  // Silver-dollar eucalyptus sprigs
+  // Asymmetric arching eucalyptus sprigs framing the larger blooms
   const EUCALYPTUS_SPRIGS = [
-    { x: -86, y: -44, z: -26, angle: -0.82, len: 80, flip: -1 },
-    { x: 86, y: -42, z: -26, angle: 0.82, len: 80, flip: 1 },
-    { x: -58, y: -120, z: -32, angle: -0.44, len: 66, flip: -1 },
-    { x: 58, y: -118, z: -32, angle: 0.44, len: 66, flip: 1 },
+    { x: -80, y: -68, z: -24, angle: -0.74, len: 68, flip: -1 },
+    { x: 88, y: -26, z: -22, angle: 0.96, len: 64, flip: 1 },
+    { x: 56, y: -102, z: -28, angle: 0.44, len: 54, flip: 1 },
   ];
 
-  // Glossy serrated hydrangea leaves
+  // Softly tucked hydrangea leaves framing the collar
   const HYDRANGEA_LEAVES = [
-    { x: -86, y: 2, z: -18, angle: -1.04, scale: 1.06, light: false },
-    { x: 86, y: 4, z: -18, angle: 1.04, scale: 1.06, light: false },
-    { x: -58, y: -98, z: -28, angle: -0.54, scale: 0.92, light: true },
-    { x: 58, y: -98, z: -28, angle: 0.54, scale: 0.92, light: true },
-    { x: -66, y: 28, z: 32, angle: -1.16, scale: 0.88, light: true },
-    { x: 66, y: 28, z: 32, angle: 1.16, scale: 0.88, light: true },
+    { x: -82, y: 6, z: -18, angle: -0.98, scale: 0.98, light: false },
+    { x: 82, y: 6, z: -18, angle: 0.98, scale: 0.98, light: false },
+    { x: -58, y: -92, z: -28, angle: -0.5, scale: 0.88, light: true },
+    { x: 58, y: -92, z: -28, angle: 0.5, scale: 0.88, light: true },
+    { x: -66, y: 26, z: 28, angle: -1.12, scale: 0.84, light: true },
+    { x: 66, y: 26, z: 28, angle: 1.12, scale: 0.84, light: true },
   ];
 
   // Ambient floating stardust motes & tiny rising petals
@@ -326,12 +321,12 @@
   window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
 
-  const CAMERA_DIST = 465;
+  const CAMERA_DIST = 480;
   function project(p3) {
     const scale = CAMERA_DIST / (CAMERA_DIST - p3[2]);
     const centerX = cssW * 0.5;
-    const centerY = cssH * 0.5;
-    const globalScale = cssW / 360;
+    const centerY = cssH * 0.465;
+    const globalScale = Math.min(cssW / 382, cssH / 404);
     return {
       x: centerX + p3[0] * scale * globalScale,
       y: centerY + p3[1] * scale * globalScale,
@@ -342,7 +337,7 @@
 
   // Multi-layered Korean/Parisian pleated florist paper collar
   function drawBoutiqueWrapBack(rX, rY) {
-    const s = cssW / 360;
+    const s = Math.min(cssW / 382, cssH / 404);
     const pBotL = project(rotateXY([-34, 172, -14], rX * 0.35, rY * 0.35));
     const pBotR = project(rotateXY([34, 172, -14], rX * 0.35, rY * 0.35));
     const pBotM = project(rotateXY([0, 180, -12], rX * 0.35, rY * 0.35));
@@ -419,28 +414,30 @@
   }
 
   function drawBoutiqueWrapFront(rX, rY, now) {
-    const s = cssW / 360;
-    const leftTop = project(rotateXY([-108, 22, 22], rX * 0.42, rY * 0.42));
-    const rightTop = project(rotateXY([108, 22, 22], rX * 0.42, rY * 0.42));
+    const s = Math.min(cssW / 382, cssH / 404);
+    const leftTop = project(rotateXY([-98, 28, 22], rX * 0.42, rY * 0.42));
+    const rightTop = project(rotateXY([98, 28, 22], rX * 0.42, rY * 0.42));
+    const leftShoulder = project(rotateXY([-106, 46, 20], rX * 0.42, rY * 0.42));
+    const rightShoulder = project(rotateXY([106, 46, 20], rX * 0.42, rY * 0.42));
     const centerDip = project(rotateXY([0, 62, 42], rX * 0.42, rY * 0.42));
-    const botL = project(rotateXY([-34, 172, 12], rX * 0.42, rY * 0.42));
-    const botR = project(rotateXY([34, 172, 12], rX * 0.42, rY * 0.42));
-    const botMid = project(rotateXY([0, 182, 16], rX * 0.42, rY * 0.42));
+    const botL = project(rotateXY([-34, 170, 12], rX * 0.42, rY * 0.42));
+    const botR = project(rotateXY([34, 170, 12], rX * 0.42, rY * 0.42));
+    const botMid = project(rotateXY([0, 180, 16], rX * 0.42, rY * 0.42));
 
     ctx.save();
 
-    // Soft pearl-ivory ruffled front tissue cuff
+    // Soft pearl-ivory ruffled front tissue cuff (rounded, tucked smoothly inside collar)
     ctx.beginPath();
-    ctx.moveTo(leftTop.x + 6 * s, leftTop.y - 8 * s);
-    ctx.quadraticCurveTo(lerp(leftTop.x, centerDip.x, 0.5), centerDip.y - 24 * s, centerDip.x, centerDip.y - 12 * s);
-    ctx.quadraticCurveTo(lerp(centerDip.x, rightTop.x, 0.5), centerDip.y - 24 * s, rightTop.x - 6 * s, rightTop.y - 8 * s);
+    ctx.moveTo(leftTop.x + 4 * s, leftTop.y - 4 * s);
+    ctx.quadraticCurveTo(lerp(leftTop.x, centerDip.x, 0.5), centerDip.y - 20 * s, centerDip.x, centerDip.y - 10 * s);
+    ctx.quadraticCurveTo(lerp(centerDip.x, rightTop.x, 0.5), centerDip.y - 20 * s, rightTop.x - 4 * s, rightTop.y - 4 * s);
     ctx.lineTo(botR.x, botR.y);
     ctx.lineTo(botL.x, botL.y);
     ctx.closePath();
     ctx.fillStyle = "rgba(255, 252, 247, 0.94)";
     ctx.fill();
 
-    // Left asymmetrical florist wrap fold
+    // Left softly rounded florist wrap fold
     const gradL = ctx.createLinearGradient(leftTop.x, leftTop.y, botMid.x, botMid.y);
     gradL.addColorStop(0, "#f7e9dd");
     gradL.addColorStop(0.55, "#e8d2c0");
@@ -451,15 +448,16 @@
     ctx.shadowOffsetX = 3;
 
     ctx.beginPath();
-    ctx.moveTo(leftTop.x, leftTop.y);
-    ctx.quadraticCurveTo(lerp(leftTop.x, centerDip.x, 0.55), centerDip.y - 2 * s, centerDip.x + 20 * s, centerDip.y + 18 * s);
+    ctx.moveTo(leftTop.x + 4 * s, leftTop.y);
+    ctx.quadraticCurveTo(lerp(leftTop.x, centerDip.x, 0.55), centerDip.y + 2 * s, centerDip.x + 18 * s, centerDip.y + 18 * s);
     ctx.lineTo(lerp(botMid.x, botR.x, 0.35), botMid.y);
     ctx.quadraticCurveTo(botL.x, botL.y + 4 * s, botL.x, botL.y);
+    ctx.quadraticCurveTo(leftShoulder.x, leftShoulder.y, leftTop.x + 4 * s, leftTop.y);
     ctx.closePath();
     ctx.fillStyle = gradL;
     ctx.fill();
 
-    // Right asymmetrical florist wrap fold
+    // Right softly rounded florist wrap fold
     ctx.shadowColor = "rgba(74, 48, 46, 0.18)";
     ctx.shadowBlur = 14;
     ctx.shadowOffsetX = -4;
@@ -470,10 +468,11 @@
     gradR.addColorStop(1, "#d3b5a3");
 
     ctx.beginPath();
-    ctx.moveTo(rightTop.x, rightTop.y);
-    ctx.quadraticCurveTo(lerp(rightTop.x, centerDip.x, 0.55), centerDip.y, centerDip.x - 10 * s, centerDip.y + 22 * s);
+    ctx.moveTo(rightTop.x - 4 * s, rightTop.y);
+    ctx.quadraticCurveTo(lerp(rightTop.x, centerDip.x, 0.55), centerDip.y + 4 * s, centerDip.x - 10 * s, centerDip.y + 22 * s);
     ctx.lineTo(lerp(botMid.x, botL.x, 0.35), botMid.y);
     ctx.quadraticCurveTo(botMid.x, botMid.y + 4 * s, botR.x, botR.y);
+    ctx.quadraticCurveTo(rightShoulder.x, rightShoulder.y, rightTop.x - 4 * s, rightTop.y);
     ctx.closePath();
     ctx.fillStyle = gradR;
     ctx.fill();
@@ -743,10 +742,10 @@
       const pal = getStageColors(stageFloat + head.stageOffset * 0.55);
       const p3 = rotateXY([head.x, head.y, head.z], rX, rY);
       const proj = project(p3);
-      const rad = head.r * 0.96 * proj.scale;
-      const g = ctx.createRadialGradient(proj.x, proj.y, rad * 0.08, proj.x, proj.y, rad);
-      g.addColorStop(0, rgbStr(pal.shadow, 0.96));
-      g.addColorStop(0.64, rgbStr(pal.shadow, 0.72));
+      const rad = head.r * 0.94 * proj.scale;
+      const g = ctx.createRadialGradient(proj.x, proj.y, rad * 0.1, proj.x, proj.y, rad);
+      g.addColorStop(0, rgbStr(pal.shadow, 0.95));
+      g.addColorStop(0.62, rgbStr(pal.shadow, 0.7));
       g.addColorStop(1, rgbStr(pal.shadow, 0));
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -864,12 +863,12 @@
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Velvety edge highlight
-      ctx.lineWidth = 0.65;
+      // Soft natural petal edge (no chalky cutout border)
+      ctx.lineWidth = 0.5;
       ctx.strokeStyle =
         illum > 0.62
-          ? rgbStr(pal.light, 0.58)
-          : rgbStr(pal.shadow, 0.26);
+          ? rgbStr(pal.light, 0.28)
+          : rgbStr(pal.shadow, 0.22);
       ctx.stroke();
 
       // Botanical veins
@@ -1041,12 +1040,11 @@
 
     ctx.clearRect(0, 0, cssW, cssH);
 
-    // 1. Pleated florist wrap + eucalyptus + hydrangea leaves + baby's breath
+    // 1. Pleated florist wrap + eucalyptus + hydrangea leaves + outer baby's breath
     drawBoutiqueWrapBack(rotX, rotY);
     EUCALYPTUS_SPRIGS.forEach((sprig) => drawEucalyptusSprig(sprig, rotX, rotY));
     HYDRANGEA_LEAVES.slice(0, 4).forEach((leaf) => drawHydrangeaLeaf(leaf, rotX, rotY));
     BABYS_BREATH.slice(0, 2).forEach((c, idx) => drawBabysBreath(c, rotX, rotY, idx + 1));
-    BABYS_BREATH.slice(4).forEach((c, idx) => drawBabysBreath(c, rotX, rotY, idx + 10));
 
     // 2. Soft internal shadow cores
     drawHeadShadowCores(rotX, rotY, currentStage);
@@ -1073,8 +1071,8 @@
       draw3DFloret(item.floret, item.p3, item.n3, item.t3, item.b3, currentStage);
     }
 
-    // 4. Side baby's breath, front leaves, wrap, silk bow + gift tag + ambient sparkles
-    BABYS_BREATH.slice(2, 4).forEach((c, idx) => drawBabysBreath(c, rotX, rotY, idx + 20));
+    // 4. Pocket & side baby's breath, front leaves, wrap, silk bow + gift tag + ambient sparkles
+    BABYS_BREATH.slice(2).forEach((c, idx) => drawBabysBreath(c, rotX, rotY, idx + 20));
     HYDRANGEA_LEAVES.slice(4).forEach((leaf) => drawHydrangeaLeaf(leaf, rotX, rotY));
     drawBoutiqueWrapFront(rotX, rotY, now);
     drawAmbientMotesAndParticles(now, dt, currentStage);
@@ -1106,7 +1104,7 @@
     isDragging = false;
     try {
       canvas.releasePointerCapture(e.pointerId);
-    } catch (_) {}
+    } catch (_) { }
 
     if (!dragMoved) {
       const rect = canvas.getBoundingClientRect();

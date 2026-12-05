@@ -157,8 +157,8 @@ body {
 .bouquet-canvas {
   position: relative;
   z-index: 1;
-  width: min(96vw, 390px);
-  height: min(104vw, 415px);
+  width: min(98vw, 405px);
+  height: min(106vw, 430px);
   display: block;
   touch-action: none;
   user-select: none;
