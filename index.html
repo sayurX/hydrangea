@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf6f0" />
+  <title>For You — A Hydrangea Date Night Ask</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating petal layer for celebration -->
+  <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
+
+  <main class="phone-stage">
+    <div class="card-shell">
+      <!-- Top botanical header -->
+      <header class="hero-header">
+        <span class="eyebrow">A little bouquet for you</span>
+        <h1 class="title">
+          Will you go on a<br />
+          <em>date night</em> with me?
+        </h1>
+        <p class="subtitle">
+          Watch the hydrangeas bloom and shift through their natural colors, just for you.
+        </p>
+      </header>
+
+      <!-- Interactive 3D Hydrangea Bouquet Hero Stage -->
+      <section class="bouquet-section" aria-label="Interactive 3D hydrangea bouquet">
+        <div class="bouquet-glow" id="bouquet-glow"></div>
+        <canvas
+          id="bouquet-canvas"
+          class="bouquet-canvas"
+          role="img"
+          aria-label="A 3D bouquet of hydrangea flowers wrapped in layered tissue and silk ribbon"
+        ></canvas>
+      </section>
+
+      <!-- Date Night CTA -->
+      <section class="cta-section" id="cta-section">
+        <div class="cta-buttons">
+          <button type="button" class="btn-yes" id="btn-yes">
+            Yes, date night!
+          </button>
+          <button type="button" class="btn-no" id="btn-no">
+            Maybe later
+          </button>
+        </div>
+        <p class="shy-note" id="shy-note" aria-live="polite"></p>
+      </section>
+
+      <!-- Celebration / Date Night Reveal (hidden until Yes) -->
+      <section class="celebration-card hidden" id="celebration-card" aria-live="polite">
+        <div class="celebration-badge">It's a date!</div>
+        <h2 class="celebration-title">You made my whole week.</h2>
+        <p class="celebration-text">
+          Pick a vibe for our night — and I'll bring real hydrangeas to match:
+        </p>
+
+        <div class="vibe-grid" role="group" aria-label="Choose a date night vibe">
+          <button type="button" class="vibe-btn is-selected" data-vibe="Candlelit dinner &amp; a late walk">
+            <span class="vibe-title">Dinner &amp; Stroll</span>
+            <span class="vibe-sub">Cozy table + night air</span>
+          </button>
+          <button type="button" class="vibe-btn" data-vibe="Sunset picnic &amp; stargazing">
+            <span class="vibe-title">Sunset Picnic</span>
+            <span class="vibe-sub">Blanket, snacks &amp; stars</span>
+          </button>
+          <button type="button" class="vibe-btn" data-vibe="Coffee, dessert &amp; bookstore">
+            <span class="vibe-title">Sweet &amp; Cozy</span>
+            <span class="vibe-sub">Dessert + wandering</span>
+          </button>
+          <button type="button" class="vibe-btn" data-vibe="Surprise me!">
+            <span class="vibe-title">Surprise Me</span>
+            <span class="vibe-sub">I'll plan every detail</span>
+          </button>
+        </div>
+
+        <p class="selected-summary" id="selected-summary">
+          Locked in: <strong>Candlelit dinner &amp; a late walk</strong> ✨
+        </p>
+
+        <a
+          id="whatsapp-btn"
+          class="btn-whatsapp"
+          href="https://wa.me/94766899735?text=Yes%2C%20date%20night!%20%F0%9F%92%90%20My%20pick%3A%20Candlelit%20dinner%20%26%20a%20late%20walk%20%E2%9C%A8"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.69-1.42 1.32-1.95 1.4-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.39z"
+            />
+          </svg>
+          <span>Send my answer on WhatsApp</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
